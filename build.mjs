@@ -409,7 +409,8 @@ function content(lang) {
 </section>`,
     },
     // Dar (2026-11-25, formulario incrustado 2026-12-09): el formulario de Truly va aquí mismo (crece con su contenido por
-    // EMBED_LISTENER); al tocar "Dar", el pago de Stripe se abre en la ventana completa (Stripe no se deja incrustar).
+    // EMBED_LISTENER). Desde el 2026-12-09 el pago se hace ahí mismo (Stripe Elements): allow="payment" deja salir Apple Pay
+    // y Google Pay dentro del iframe.
     dar: {
       title: L("Dar", "Give"),
       description: L("Da tu diezmo u ofrenda en línea con Apple Pay, Google Pay, tarjeta o tu banco.", "Give your tithe or offering online with Apple Pay, Google Pay, card or your bank."),
@@ -418,13 +419,13 @@ function content(lang) {
 <section>
   <div class="wrap" style="max-width:760px;text-align:center">
     <ol class="steps">
-      <li><span>1</span><b>${L("Elige para qué es", "Choose what it's for")}</b><p>${L("Diezmo, ofrenda u otro motivo, el monto y cada cuánto.", "Tithe, offering or another fund, the amount and how often.")}</p></li>
-      <li><span>2</span><b>${L("Escribe tus datos", "Enter your details")}</b><p>${L("Nombre, correo y teléfono: así tu ofrenda cuenta en tu certificado.", "Name, email and phone, so your gift counts on your statement.")}</p></li>
-      <li><span>3</span><b>${L("Paga seguro", "Pay securely")}</b><p>${L("Apple Pay, Google Pay, tarjeta o tu banco. Lo procesa Stripe.", "Apple Pay, Google Pay, card or your bank. Processed by Stripe.")}</p></li>
+      <li><span>1</span><b>${L("Escribe cuánto", "Type the amount")}</b><p>${L("El monto que quieras, para qué es y cada cuánto.", "Any amount, what it's for and how often.")}</p></li>
+      <li><span>2</span><b>${L("Elige cómo pagar", "Choose how to pay")}</b><p>${L("Apple Pay o Google Pay en un toque, o tarjeta o cuenta de banco.", "Apple Pay or Google Pay in one tap, or card or bank account.")}</p></li>
+      <li><span>3</span><b>${L("Toca Dar", "Tap Give")}</b><p>${L("Pago seguro con Stripe, aquí mismo. Tu ofrenda cuenta en tu certificado.", "Secure payment with Stripe, right here. Your gift counts on your statement.")}</p></li>
     </ol>
   </div>
   <div class="wrap" style="max-width:760px">
-    <div class="embed-shell" style="margin:34px 0 12px"><iframe src="${TRULY}/dar/truly-church" style="height:900px" loading="lazy" title="${L("Dar", "Give")}"></iframe></div>
+    <div class="embed-shell" style="margin:34px 0 12px"><iframe src="${TRULY}/dar/truly-church" style="height:900px" loading="lazy" title="${L("Dar", "Give")}" allow="payment"></iframe></div>
   </div>
   <div class="wrap" style="max-width:760px;text-align:center">
     <p class="embed-note"><b>${L("Tu tarjeta está protegida:", "Your card is protected:")}</b> ${L("ni la iglesia ni Truly ven ni guardan tus datos de pago. Recibes el recibo en tu correo y, a comienzos de año, tu certificado de donaciones.", "neither the church nor Truly sees or stores your payment details. You get a receipt by email and, early in the year, your giving statement.")}</p>
