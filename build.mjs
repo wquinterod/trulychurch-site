@@ -408,8 +408,8 @@ function content(lang) {
   </div>
 </section>`,
     },
-    // Dar (2026-11-25): el botón lo dibuja Truly con UNA línea (boton.js) y abre la página Dar en pestaña nueva.
-    // Mientras la página Dar de la iglesia esté apagada, el script no dibuja nada y se muestra el aviso de respaldo.
+    // Dar (2026-11-25, formulario incrustado 2026-12-09): el formulario de Truly va aquí mismo (crece con su contenido por
+    // EMBED_LISTENER); al tocar "Dar", el pago de Stripe se abre en la ventana completa (Stripe no se deja incrustar).
     dar: {
       title: L("Dar", "Give"),
       description: L("Da tu diezmo u ofrenda en línea con Apple Pay, Google Pay, tarjeta o tu banco.", "Give your tithe or offering online with Apple Pay, Google Pay, card or your bank."),
@@ -422,13 +422,15 @@ function content(lang) {
       <li><span>2</span><b>${L("Escribe tus datos", "Enter your details")}</b><p>${L("Nombre, correo y teléfono: así tu ofrenda cuenta en tu certificado.", "Name, email and phone, so your gift counts on your statement.")}</p></li>
       <li><span>3</span><b>${L("Paga seguro", "Pay securely")}</b><p>${L("Apple Pay, Google Pay, tarjeta o tu banco. Lo procesa Stripe.", "Apple Pay, Google Pay, card or your bank. Processed by Stripe.")}</p></li>
     </ol>
-    <div class="dar-slot" style="margin:34px 0 12px"><script src="${TRULY}/api/public/dar/truly-church/boton.js" data-texto="${L("Dar ahora", "Give now")}" async></script></div>
-    <p class="embed-note" id="dar-pronto" hidden><b>${L("Muy pronto podrás dar en línea.", "Online giving is coming soon.")}</b> ${L("Mientras tanto, puedes dar en el servicio en un sobre con tu nombre para que cuente en tu certificado.", "Meanwhile, you can give at the service in an envelope with your name so it counts on your statement.")}</p>
+  </div>
+  <div class="wrap" style="max-width:760px">
+    <div class="embed-shell" style="margin:34px 0 12px"><iframe src="${TRULY}/dar/truly-church" style="height:900px" loading="lazy" title="${L("Dar", "Give")}"></iframe></div>
+  </div>
+  <div class="wrap" style="max-width:760px;text-align:center">
     <p class="embed-note"><b>${L("Tu tarjeta está protegida:", "Your card is protected:")}</b> ${L("ni la iglesia ni Truly ven ni guardan tus datos de pago. Recibes el recibo en tu correo y, a comienzos de año, tu certificado de donaciones.", "neither the church nor Truly sees or stores your payment details. You get a receipt by email and, early in the year, your giving statement.")}</p>
     <p class="embed-note">${L("¿Dudas? Pregúntale a Sofía en el chat de abajo a la derecha.", "Questions? Ask Sofía in the chat at the bottom right.")}</p>
   </div>
-</section>
-<script>window.addEventListener("load",function(){setTimeout(function(){if(!document.querySelector(".truly-dar-btn"))document.getElementById("dar-pronto").hidden=false;},1500);});</script>`,
+</section>`,
     },
     visitanos: {
       title: L("Visítanos", "Visit"),
